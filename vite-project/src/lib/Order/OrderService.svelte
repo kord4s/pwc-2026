@@ -31,7 +31,7 @@
     const res = await apiFetch("http://localhost:8080/api/orders", {
       method: "POST",
       body: JSON.stringify({
-        items,   // <-- items mają productId + count (zgodne z backendem)
+        items,
         price
       })
     });
@@ -43,4 +43,18 @@
     clearBasket();
     return await res.json();
   }
+
+  export async function getOrderById(id) {
+  const res = await apiFetch(
+    `http://localhost:8080/api/orders/id/${id}`, {
+      method: "GET"
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error("Nie udało się pobrać zamówienia");
+  }
+  return await res.json();
+  }
+
 </script>

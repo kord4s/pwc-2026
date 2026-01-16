@@ -1,38 +1,42 @@
 <script context="module">
-    import { writable } from "svelte/store";
-    import { auth } from "./Firebase.svelte";
-    import { onAuthStateChanged, signOut } from "firebase/auth";
+  import { writable, get } from "svelte/store";
+  import { auth } from "./Firebase.svelte";
+  import { onAuthStateChanged, signOut } from "firebase/auth";
 
-    export const isAuthenticated = writable(false);
-    export let currentToken = null;
+  export const authUser = writable(null);
+  export const authLoading = writable(true);
+  export const isAuthenticated = writable(false);
 
-    onAuthStateChanged(auth, async (user) => {
-        if (user) {
-            currentToken = await user.getIdToken(true);
-            localStorage.setItem("token", currentToken);
-            isAuthenticated.set(true);
-        } else {
-            currentToken = null;
-            localStorage.removeItem("token");
-            isAuthenticated.set(false);
-        }
-    });
+  let cachedToken = null;
 
-    export function getToken() {
-        return currentToken ?? localStorage.getItem("token");
+  onAuthStateChanged(auth, async (user) => {
+    authUser.set(user);
+    isAuthenticated.set(!!user);
+    authLoading.set(false);
+
+    if (user) {
+      cachedToken = await user.getIdToken();
+      localStorage.setItem("token", cachedToken);
+    } else {
+      cachedToken = null;
+      localStorage.removeItem("token");
     }
+  });
 
-    export async function forceRefreshToken() {
-        const user = auth.currentUser;
-        if (!user) return null;
-        currentToken = await user.getIdToken(true);
-        localStorage.setItem("token", currentToken);
-        return currentToken;
-    }
+  export function getToken() {
+    return cachedToken ?? localStorage.getItem("token");
+  }
 
-    export async function logout() {
-        await signOut(auth);
-        currentToken = null;
-        isAuthenticated.set(false);
-    }
+  export async function forceRefreshToken() {
+    const user = get(authUser);
+    if (!user) return null;
+
+    cachedToken = await user.getIdToken(true);
+    localStorage.setItem("token", cachedToken);
+    return cachedToken;
+  }
+
+  export async function logout() {
+    await signOut(auth);
+  }
 </script>

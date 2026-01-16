@@ -87,10 +87,21 @@ body {
   margin-right:37%;
   padding-left: 1%;
   padding-right: 1%;
-    transition: 0.5s;
+  transition: 0.5s;
 }
 
 .loginForm input[type='password']{
+  width:26%;
+  height:40px;
+  margin-top:15px;
+  margin-left:37%;
+  margin-right:37%;
+  padding-left: 1%;
+  padding-right: 1%;
+  transition: 0.5s;
+}
+
+.loginForm input[type='email']{
   width:26%;
   height:40px;
   margin-top:15px;
@@ -120,6 +131,19 @@ body {
   margin-left:30%;
   margin-right:30%;
   text-align: center;
+}
+
+.loginForm h2{
+  text-align: center;
+}
+
+.loginForm button{
+  width:15%;
+  height:40px;
+  margin-top:20px;
+  margin-left:42.5%;
+  margin-right:42.5%;
+  background-color: #343232;
 }
 
 .products{
@@ -232,7 +256,7 @@ body {
   width: 25%;
   height:30px;
   text-align: center;
-    background-color: rgba(153, 152, 152, 0.673);
+  background-color: rgba(153, 152, 152, 0.673);
   border: black 1px solid;
   border-radius: 4px;
   transition: 0.5s;
@@ -329,3 +353,64 @@ body {
   font-weight: 600;
   font-size: 3em;
 }
+
+.account {
+  width: 90%;
+  margin: 5%;
+  text-decoration: none;
+}
+
+.account h3{
+  margin-top: 5%;
+  text-align: center;
+}
+
+.account a{
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.87);
+  transition: 0.5s;
+}
+
+.account a:hover{
+  transition: 0.5s;
+  text-shadow: 1px 1px 1px #ffffff;
+  box-shadow: 2px 2px 2px #ffffff;
+}
+
+.order {
+  width:40%;
+  border: 1px solid #aaa;
+  padding: 1rem;
+  margin-left:30%;
+  margin-right:30%;
+  margin-bottom: 1rem;
+  text-decoration: none;
+}
+
+.order:first-of-type{
+  margin-top:2.5%;
+}
+
+
+.order-details {
+  display: block;
+  float:left;
+  width: 100%;
+  margin: 2rem auto;
+}
+
+.order-details *{
+  text-align: center;
+}
+
+.order-details h2{
+  margin-top:2.5%;
+}
+
+.order-item {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+
+

@@ -6,7 +6,10 @@
   import Header from "./lib/Header.svelte";
   import Logout from "./routes/Logout.svelte";
   import Product from "./routes/Product.svelte";
-    import Basket from "./routes/Basket.svelte";
+  import Basket from "./routes/Basket.svelte";
+  import Register from "./routes/Register.svelte";
+  import Account from "./routes/Account.svelte";
+  import Order from "./routes/Order.svelte";
 
   const routes = [
     { path: "/", component: Index},
@@ -14,7 +17,10 @@
     { path: "/login", component: Login},
     { path: "/logout", component: Logout},
     { path: "/product/*", component: Product},
-    { path: "/cart", component: Basket}
+    { path: "/cart", component: Basket},
+    { path: "/register", component: Register},
+    { path: "/account", component: Account},
+    { path: "/order/.*", component: Order}
   ];
 
 </script>
